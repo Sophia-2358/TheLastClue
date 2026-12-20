@@ -28,17 +28,21 @@ local AccusationResult = remotes:WaitForChild("AccusationResult")
 local ClueDiscovered = remotes:WaitForChild("ClueDiscovered")
 local CaseEnded = remotes:WaitForChild("CaseEnded")
 
+local StartCase = Instance.new("RemoteEvent")
+StartCase.Name = "StartCase"
+StartCase.Parent = remotes
+
 -- Starts a new case for a player.
 -- Generates a validated case and sends the client-safe version to the player.
-local function startCaseForPlayer(player: Player)
-	local config: GameTypes.SessionConfig = {
+local function startCaseForPlayer(player: Player, config: GameTypes.SessionConfig?)
+	local sessionConfig: GameTypes.SessionConfig = config or {
 		mode = "solo",
 		timeLimitEnabled = false,
 		timeLimitSeconds = nil,
 		maxPlayers = 1,
 	}
 
-	local serverCase = CaseGenerator.generatePrototype(config)
+	local serverCase = CaseGenerator.generatePrototype(sessionConfig)
 	if not serverCase then
 		warn("CaseService: failed to generate a case for player " .. player.Name)
 		return
@@ -175,19 +179,23 @@ end
 -- Connect events
 AccusationSubmitted.OnServerEvent:Connect(onAccusationSubmitted)
 ClueDiscovered.OnServerEvent:Connect(onClueDiscovered)
+StartCase.OnServerEvent:Connect(function(player: Player, config: any)
+	startCaseForPlayer(player, config)
+end)
 Players.PlayerRemoving:Connect(onPlayerRemoving)
 
 -- Start a case for each player when they join
-Players.PlayerAdded:Connect(function(player: Player)
-	-- Wait a moment for the client to load before sending case data
-	task.wait(2)
-	startCaseForPlayer(player)
-end)
+-- NOTE: In Phase 8, this will be triggered by LobbyController when player selects a mode
+-- For now, cases only start when explicitly requested
+-- Players.PlayerAdded:Connect(function(player: Player)
+-- 	task.wait(2)
+-- 	startCaseForPlayer(player)
+-- end)
 
--- Start a case for any players already in the game when this script loads
-for _, player in ipairs(Players:GetPlayers()) do
-	task.wait(2)
-	startCaseForPlayer(player)
-end
+-- Uncomment below only for prototype testing without lobby
+-- for _, player in ipairs(Players:GetPlayers()) do
+-- 	task.wait(2)
+-- 	startCaseForPlayer(player)
+-- end
 
 print("CaseService: ready")
