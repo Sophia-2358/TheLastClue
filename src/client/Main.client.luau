@@ -1,6 +1,27 @@
 -- Main
 -- Entry point for all client scripts.
--- Loads CaseController and CaseUI in the correct order.
+-- Loads all controllers and UI modules in the correct order.
 
-require(script.Parent.Controllers.CaseController)
-require(script.Parent.UI.CaseUI)
+local Controllers = script.Parent.Controllers
+
+-- Load controllers
+require(Controllers.CharacterController)
+require(Controllers.CameraController)
+require(Controllers.StoryController)
+require(Controllers.LobbyController)
+require(Controllers.SkinShopController)
+require(Controllers.CaseController)
+
+-- Load UI
+local UI = script.Parent.UI
+require(UI.SkinShopUI)
+require(UI.CaseUI)
+
+-- Play intro cinematic on join
+local StoryController = require(Controllers.StoryController)
+task.spawn(function()
+	task.wait(1)
+	StoryController.playMainIntro(function()
+		print("Main: intro complete — lobby is now active")
+	end)
+end)
