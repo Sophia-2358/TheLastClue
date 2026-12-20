@@ -49,7 +49,7 @@ export type Skin = {
 -- Skin collection
 -- ============================================================
 
-SkinConfig.Skins: { [string]: Skin } = {
+SkinConfig.Skins = {
 
 	["rookie"] = {
 		id = "rookie",
