@@ -28,6 +28,12 @@ local currentCase: GameTypes.Case? = nil
 local function onCaseStarted(caseData: GameTypes.Case)
 	currentCase = caseData
 
+	-- Show the case UI
+	local caseUiGui = player:WaitForChild("PlayerGui"):FindFirstChild("CaseUI")
+	if caseUiGui then
+		caseUiGui.Enabled = true
+	end
+
 	print("CaseController: case received — " .. caseData.title)
 	print("CaseController: " .. #caseData.suspects .. " suspects, " .. #caseData.weapons .. " weapons, " .. #caseData.locations .. " locations")
 	print("CaseController: " .. #caseData.clues .. " clues available")
