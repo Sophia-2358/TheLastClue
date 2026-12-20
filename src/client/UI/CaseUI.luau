@@ -27,6 +27,7 @@ local selectedLocationId: string? = nil
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "CaseUI"
 screenGui.ResetOnSpawn = false
+screenGui.Enabled = false -- Hidden by default, shown only during investigation
 screenGui.Parent = playerGui
 
 -- ============================================================

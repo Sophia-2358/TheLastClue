@@ -1,6 +1,7 @@
 -- Main
 -- Entry point for all client scripts.
 -- Loads all controllers and UI modules in the correct order.
+-- Plays the main intro cinematic on first visit.
 
 local Controllers = script.Parent.Controllers
 
